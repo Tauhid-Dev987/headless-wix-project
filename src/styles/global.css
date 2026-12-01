@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+/* ─── InnovoTech Design System ──────────────────────────────────────────────────────────
+   Light polarity engineering studio palette: crisp alabaster canvas, deep slate ink,
+   precision cobalt primary, cool slate secondary surfaces. All foreground/background pairs
+   meet WCAG 4.5:1 contrast. */
+@theme {
+  --color-background: hsl(210 25% 98%);
+  --color-foreground: hsl(222 47% 11%);
+  --color-primary: hsl(221 83% 44%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(214 32% 93%);
+  --color-secondary-foreground: hsl(222 47% 11%);
+  --color-muted-foreground: hsl(215 19% 40%);
+  --color-border: hsl(214 24% 86%);
+  --color-destructive: hsl(0 72% 48%);
+
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-control: var(--radius-sm);
+
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+  }
+}
+
+/* Ensure Ricos viewer inherits the theme foreground on headings/paragraphs */
+.ricos-content {
+  color: var(--color-foreground);
+}
